@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف — سلطان وسارة</title>
+
+  <!-- خطوط عربية أنيقة من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            cream: '#F3ECE0',
+            burgundy: '#5B111E',
+            burgundyDeep: '#2C060D',
+            burgundyRich: '#430B15',
+            gold: '#C99E48',
+            goldLight: '#EDD294',
+            ink: '#241417',
+            muted: '#6D5459'
+          },
+          fontFamily: {
+            display: ['Amiri', 'serif'],
+            sans: ['Tajawal', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #FAF6F0;
+      color: #241417;
+    }
+
+    body {
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(201, 158, 72, 0.11), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(91, 17, 30, 0.08), transparent 44%),
+        #FAF6F0;
+    }
+
+    #intro-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 42%, #520E1B 0%, #2D060D 58%, #170206 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+      overflow: hidden;
+    }
+
+    #intro-stage.is-fading-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #intro-stage.is-hidden {
+      display: none !important;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #white-doves-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10000;
+      pointer-events: none;
+      display: none;
+    }
+
+    .velvet-envelope {
+      position: relative;
+      width: min(90vw, 410px);
+      height: min(62vw, 275px);
+      border-radius: 18px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(155deg, #6E1525 0%, #4E0C18 55%, #370710 100%);
+      border: 1.5px solid rgba(237, 210, 148, 0.45);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 240, 200, 0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.45s ease;
+    }
+
+    .velvet-envelope:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow:
+        0 34px 75px rgba(0, 0, 0, 0.72),
+        0 0 28px rgba(201, 158, 72, 0.22);
+    }
+
+    .velvet-envelope.is-opened {
+      transform: scale(0.95);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .envelope-flap-lines {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-top-triangle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #7A1829 0%, #520D1A 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 1px solid rgba(237, 210, 148, 0.35);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .velvet-envelope.is-opened .envelope-top-triangle {
+      transform: rotateX(175deg);
+    }
+
+    .golden-wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 86px;
+      height: 86px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 32% 28%, #F8E8BE 0%, #DFBA69 52%, #B68732 100%);
+      border: 3px solid #F3DC9E;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        inset 0 2px 5px rgba(255, 255, 255, 0.7),
+        inset 0 -3px 6px rgba(110, 74, 15, 0.55);
+      animation: sealGlowPulse 2.4s ease-in-out infinite;
+      transition: transform 0.35s ease, opacity 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .golden-wax-seal {
+        width: 96px;
+        height: 96px;
+      }
+    }
+
+    @keyframes sealGlowPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow:
+          0 10px 24px rgba(0, 0, 0, 0.55),
+          0 0 0 0 rgba(237, 210, 148, 0.45);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.06);
+        box-shadow:
+          0 14px 30px rgba(0, 0, 0, 0.6),
+          0 0 0 14px rgba(237, 210, 148, 0);
+      }
+    }
+
+    .velvet-envelope.is-opened .golden-wax-seal {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.35);
+      opacity: 0;
+    }
+
+    .royal-card {
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(201, 158, 72, 0.32);
+      box-shadow: 0 14px 36px -14px rgba(44, 6, 13, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 158, 72, 0.7), transparent);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-burgundy selection:text-goldLight">
+
+  <div id="intro-stage" role="dialog" aria-modal="true" aria-label="ظرف دعوة خاصة">
+    <div
+      class="pointer-events-none absolute w-80 h-80 sm:w-[460px] sm:h-[460px] rounded-full bg-gold/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 flex flex-col items-center px-4 text-center">
+      <div
+        id="envelope-trigger"
+        role="button"
+        tabindex="0"
+        aria-label="اضغط على الظرف أو الختم لفتح الدعوة"
+        class="velvet-envelope"
+      >
+        <svg class="envelope-flap-lines w-full h-full" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,0 185,135 0,260" fill="rgba(34, 4, 10, 0.28)" />
+          <polygon points="400,0 215,135 400,260" fill="rgba(34, 4, 10, 0.28)" />
+          <polygon points="0,260 200,122 400,260" fill="rgba(60, 10, 20, 0.55)" />
+          <polyline
+            points="0,260 200,122 400,260"
+            fill="none"
+            stroke="rgba(237, 210, 148, 0.32)"
+            stroke-width="1.4"
+          />
+        </svg>
+
+        <div class="envelope-top-triangle flex flex-col items-center justify-start pt-4 sm:pt-5 px-4">
+          <span
+            id="envelope-title-text"
+            class="font-display text-goldLight text-2xl sm:text-3xl font-bold tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
+          >
+            دعوةٌ خَاصَّة
+          </span>
+        </div>
+
+        <div class="golden-wax-seal" aria-hidden="true">
+          <div class="w-[78%] h-[78%] rounded-full border border-burgundy/35 flex items-center justify-center bg-gradient-to-br from-[#FBF0D3] to-[#DFB969]">
+            <svg class="w-8 h-8 sm:w-9 sm:h-9 text-burgundy" viewBox="0 0 36 36" fill="currentColor">
+              <path d="M18 3 L21.2 14.8 L33 18 L21.2 21.2 L18 33 L14.8 21.2 L3 18 L14.8 14.8 Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-7 text-goldLight/95 text-sm sm:text-base font-medium tracking-wide">
+        اضغط على الظرف أو الختم لفتح الدعوة
+      </p>
+      <p id="intro-couple-hint" class="mt-1.5 text-ivory/65 text-xs sm:text-sm font-display">
+        حفل زفاف سلطان &amp; سارة
+      </p>
+    </div>
+  </div>
+
+  <canvas id="white-doves-canvas" aria-hidden="true"></canvas>
+
+  <main id="main-invitation" class="relative mx-auto max-w-3xl px-4 sm:px-6 py-7 sm:py-11 space-y-7 sm:space-y-9">
+
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <button
+        id="replay-intro-btn"
+        type="button"
+        class="inline-flex items-center gap-2 rounded-full bg-burgundy text-goldLight hover:bg-burgundyRich text-xs sm:text-sm font-bold px-4 py-2 shadow-sm transition cursor-pointer"
+      >
+        <span>🕊️</span>
+        <span>إعادة عرض الظرف والطيور</span>
+      </button>
+
+      <a
+        href="#rsvp-preview-panel"
+        class="inline-flex items-center gap-2 rounded-full bg-cream hover:bg-gold/15 text-burgundy border border-gold/35 text-xs sm:text-sm font-bold px-4 py-2 transition"
+      >
+        <span>سجل الردود التجريبي</span>
+        <span id="top-rsvp-count" class="rounded-full bg-burgundy text-goldLight text-xs px-2 py-0.5">0</span>
+      </a>
+    </div>
+
+    <section class="royal-card rounded-3xl p-6 sm:p-11 text-center relative overflow-hidden">
+      <div class="text-gold text-xs sm:text-sm tracking-widest font-bold mb-2">
+        ✦ بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ✦
+      </div>
+
+      <p class="font-display text-burgundy text-lg sm:text-2xl leading-relaxed max-w-2xl mx-auto">
+        ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+      </p>
+
+      <div class="gold-rule my-6"></div>
+
+      <p id="welcome-hosts" class="text-muted text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        يتشرف آل عبدالعزيز وآل منصور بدعوتكم لمشاركتهم فرحة العمر وحضور حفل زفاف
+      </p>
+
+      <h1 id="couple-names-heading" class="font-display text-burgundy text-4xl sm:text-6xl font-bold my-4 leading-tight">
+        سلطان &amp; سارة
+      </h1>
+
+      <p id="welcome-subnote" class="text-ink/85 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
+        بحضوركم تكتمل بهجتنا وتزدان ليلتنا، فأهلاً ومرحباً بكم
+      </p>
+
+      <div class="mt-7 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-2xl bg-gradient-to-l from-burgundyDeep via-burgundy to-burgundyDeep text-goldLight px-6 py-4 shadow-md border border-gold/40">
+        <span id="event-hijri-date" class="font-bold text-sm sm:text-base">الخميس ١٥ شوال ١٤٤٨ هـ</span>
+        <span class="hidden sm:inline text-gold/70">|</span>
+        <span id="event-gregorian-date" class="font-bold text-sm sm:text-base">٢٢ أبريل ٢٠٢٧ م</span>
+        <span class="hidden sm:inline text-gold/70">|</span>
+        <span id="event-time-label" class="text-xs sm:text-sm text-ivory/90">الساعة ٨:٠٠ مساءً</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="countdown-title" class="royal-card rounded-3xl p-6 sm:p-8 text-center">
+      <h2 id="countdown-title" class="font-display text-burgundy text-2xl sm:text-3xl font-bold">
+        العدّاد التنازلي لليلة العمر
+      </h2>
+      <p class="text-muted text-xs sm:text-sm mt-1 mb-6">
+        نعدّ اللحظات شوقاً للقائكم ومشاركتنا الفرحة
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-cream border border-gold/35 p-4">
+          <div id="cd-days" class="text-3xl sm:text-4xl font-extrabold text-burgundy tabular-nums">00</div>
+          <div class="text-xs sm:text-sm text-muted font-bold mt-1">أيام</div>
+        </div>
+        <div class="rounded-2xl bg-cream border border-gold/35 p-4">
+          <div id="cd-hours" class="text-3xl sm:text-4xl font-extrabold text-burgundy tabular-nums">00</div>
+          <div class="text-xs sm:text-sm text-muted font-bold mt-1">ساعات</div>
+        </div>
+        <div class="rounded-2xl bg-cream border border-gold/35 p-4">
+          <div id="cd-minutes" class="text-3xl sm:text-4xl font-extrabold text-burgundy tabular-nums">00</div>
+          <div class="text-xs sm:text-sm text-muted font-bold mt-1">دقائق</div>
+        </div>
+        <div class="rounded-2xl bg-cream border border-gold/35 p-4">
+          <div id="cd-seconds" class="text-3xl sm:text-4xl font-extrabold text-burgundy tabular-nums">00</div>
+          <div class="text-xs sm:text-sm text-muted font-bold mt-1">ثواني</div>
+        </div>
+      </div>
+
+      <p id="countdown-finished-note" class="hidden mt-4 text-sm font-bold text-burgundy">
+        حلّت ليلة الفرح السعيد — نسعد بتشريفكم وحضوركم!
+      </p>
+    </section>
+
+    <section aria-labelledby="timeline-title" class="royal-card rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-7">
+        <h2 id="timeline-title" class="font-display text-burgundy text-2xl sm:text-3xl font-bold">
+          مسيرة الحفل
+        </h2>
+        <p class="text-muted text-xs sm:text-sm mt-1">
+          فقرات الأمسية ومواعيدها التقريبية
+        </p>
+      </div>
+
+      <div id="timeline-container" class="relative pr-6 sm:pr-8 border-r-2 border-gold/50 space-y-5 mr-2 sm:mr-4"></div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      <div class="royal-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 text-burgundy text-xs font-bold px-3 py-1 mb-3">
+            <span>📍</span>
+            <span>موقع القاعة</span>
+          </span>
+          <h2 id="venue-title" class="font-display text-burgundy text-2xl font-bold">
+            قصر النخيل للاحتفالات — القاعة الملكية
+          </h2>
+          <p id="venue-subtitle" class="text-muted text-sm mt-2 leading-relaxed">
+            الرياض، حي النرجس، طريق الملك سلمان
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+          <a
+            id="venue-maps-btn"
+            href="https://maps.google.com/?q=24.8350,46.6380"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-burgundy hover:bg-burgundyRich text-goldLight font-bold text-sm py-3 px-4 transition text-center"
+          >
+            <span>فتح في خرائط قوقل</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <button
+            id="copy-venue-btn"
+            type="button"
+            class="inline-flex items-center justify-center rounded-xl bg-cream hover:bg-gold/15 text-burgundy border border-gold/35 font-bold text-sm py-3 px-4 transition cursor-pointer"
+          >
+            نسخ العنوان
+          </button>
+        </div>
+        <p id="copy-venue-status" class="text-xs text-emerald-700 font-bold mt-2 min-h-[1.1rem]"></p>
+      </div>
+
+      <div class="royal-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 text-burgundy text-xs font-bold px-3 py-1 mb-3">
+            <span>📞</span>
+            <span>التواصل والاستفسار</span>
+          </span>
+          <h2 id="coordinator-heading" class="font-display text-burgundy text-2xl font-bold">
+            منسق الحفل
+          </h2>
+          <p class="text-muted text-sm mt-2 leading-relaxed">
+            لأي استفسار يخص الدعوة أو الوصول للقاعة يسعدنا تواصلكم مع
+            <strong id="coordinator-name-label" class="text-ink">أبو فهد — منسق الحفل</strong>.
+          </p>
+          <p id="coordinator-phone-text" dir="ltr" class="mt-2.5 text-left font-extrabold text-burgundy text-base tracking-wider">
+            +966 50 000 0000
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+          <a
+            id="coordinator-call-btn"
+            href="tel:+966500000000"
+            class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-cream hover:bg-gold/15 text-burgundy border border-gold/35 font-bold text-sm py-3 px-4 transition text-center"
+          >
+            <span>اتصال مباشر</span>
+          </a>
+
+          <a
+            id="coordinator-whatsapp-btn"
+            href="https://wa.me/966500000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm py-3 px-4 transition text-center"
+          >
+            <span>واتساب المنسق</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="rsvp-section-title" class="royal-card rounded-3xl p-6 sm:p-9">
+      <div class="text-center mb-6">
+        <h2 id="rsvp-section-title" class="font-display text-burgundy text-2xl sm:text-3xl font-bold">
+          تأكيد الحضور والتهنئة
+        </h2>
+        <p class="text-muted text-xs sm:text-sm mt-1">
+          نرجو تأكيد حضوركم الكريم وترك رسالة تهنئة للعروسين
+        </p>
+      </div>
+
+      <form id="rsvp-form" novalidate class="space-y-5">
+        <div>
+          <label for="rsvp-name" class="block text-sm font-bold text-ink mb-1.5">
+            الاسم الكريم <span class="text-burgundy">*</span>
+          </label>
+          <input
+            id="rsvp-name"
+            type="text"
+            required
+            placeholder="اكتب اسمك الكريم هنا"
+            class="w-full rounded-xl bg-ivory border border-gold/40 focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 px-4 py-3 text-sm sm:text-base outline-none transition"
+          />
+          <p id="rsvp-name-error" class="hidden text-xs text-red-700 font-bold mt-1">
+            يرجى كتابة الاسم الكريم قبل إرسال التأكيد.
+          </p>
+        </div>
+
+        <div>
+          <span class="block text-sm font-bold text-ink mb-2">
+            حالة الحضور <span class="text-burgundy">*</span>
+          </span>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="rsvpStatus" value="سأحضر" checked class="peer sr-only" />
+              <div class="rounded-xl border border-gold/40 bg-ivory peer-checked:bg-burgundy peer-checked:text-goldLight peer-checked:border-burgundy py-3 px-4 text-center font-bold text-sm sm:text-base transition">
+                ✓ سأحضر بإذن الله
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="rsvpStatus" value="أعتذر" class="peer sr-only" />
+              <div class="rounded-xl border border-gold/40 bg-ivory peer-checked:bg-burgundy peer-checked:text-goldLight peer-checked:border-burgundy py-3 px-4 text-center font-bold text-sm sm:text-base transition">
+                ✕ أعتذر عن الحضور
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="companions-field">
+          <label for="rsvp-companions" class="block text-sm font-bold text-ink mb-1.5">
+            عدد الحضور (شاملاً لك)
+          </label>
+          <select
+            id="rsvp-companions"
+            class="w-full rounded-xl bg-white border border-gold/40 focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 px-4 py-3 text-sm sm:text-base outline-none transition"
+          >
+            <option value="1">١ (شخص واحد)</option>
+            <option value="2" selected>٢ (شخصان)</option>
+            <option value="3">٣ أشخاص</option>
+            <option value="4">٤ أشخاص</option>
+            <option value="5">٥ أشخاص</option>
+            <option value="6+">٦ أشخاص أو أكثر</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="rsvp-message" class="block text-sm font-bold text-ink mb-1.5">
+            رسالة تهنئة للعروسين (اختياري)
+          </label>
+          <textarea
+            id="rsvp-message"
+            rows="3"
+            placeholder="بارك الله لكما وبارك عليكما وجمع بينكما في خير..."
+            class="w-full rounded-xl bg-ivory border border-gold/40 focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 px-4 py-3 text-sm sm:text-base outline-none transition resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button
+            type="submit"
+            class="flex-1 rounded-2xl bg-burgundy hover:bg-burgundyRich text-goldLight font-extrabold text-base py-3.5 px-6 shadow-md transition cursor-pointer"
+          >
+            تأكيد الحضور وحفظ الرد
+          </button>
+
+          <button
+            id="send-rsvp-whatsapp-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base py-3.5 px-5 shadow-sm transition cursor-pointer"
+          >
+            <span>إرسال الرد عبر واتساب</span>
+          </button>
+        </div>
+
+        <div id="rsvp-feedback-box" role="status" class="hidden rounded-2xl p-4 text-sm leading-relaxed border"></div>
+      </form>
+    </section>
+
+    <section id="rsvp-preview-panel" aria-labelledby="preview-panel-title" class="royal-card rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 id="preview-panel-title" class="font-display text-burgundy text-xl sm:text-2xl font-bold">
+            لوحة معاينة الردود التجريبية (LocalStorage)
+          </h2>
+          <p class="text-xs sm:text-sm text-muted mt-0.5">
+            تُحفظ الردود هنا محليًا لاختبار التجربة ويمكنك تصديرها أو نسخها بسهولة.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="export-rsvp-btn"
+            type="button"
+            class="rounded-xl bg-burgundy text-goldLight hover:bg-burgundyRich text-xs font-bold px-3.5 py-2 transition cursor-pointer"
+          >
+            تصدير الردود (JSON)
+          </button>
+          <button
+            id="clear-rsvp-btn"
+            type="button"
+            class="rounded-xl bg-cream hover:bg-red-50 text-red-700 border border-red-200 text-xs font-bold px-3.5 py-2 transition cursor-pointer"
+          >
+            مسح السجل
+          </button>
+        </div>
+      </div>
+
+      <p id="export-feedback" class="text-xs text-emerald-700 font-bold mb-3 min-h-[1rem]"></p>
+
+      <div id="rsvp-records-list" class="space-y-3"></div>
+    </section>
+
+    <footer class="text-center text-xs sm:text-sm text-muted pt-1 pb-8 space-y-1">
+      <p class="font-display text-burgundy text-base sm:text-lg">
+        بارك الله لهما وبارك عليهما وجمع بينهما في خير
+      </p>
+      <p>يمكن تخصيص جميع بيانات الدعوة بسهولة من كائن <code class="text-burgundy font-bold">INVITATION_CONFIG</code> أعلى الكود.</p>
+    </footer>
+  </main>
+
+  <script>
+    const INVITATION_CONFIG = {
+      envelopeTitle: 'دعوةٌ خَاصَّة',
+      coupleNames: 'سلطان & سارة',
+      welcomeHosts: 'يتشرف آل عبدالعزيز وآل منصور بدعوتكم لمشاركتهم فرحة العمر وحضور حفل زفاف',
+      welcomeSubnote: 'بحضوركم تكتمل بهجتنا وتزدان ليلتنا، فأهلاً ومرحباً بكم',
+      hijriDate: 'الخميس ١٥ شوال ١٤٤٨ هـ',
+      gregorianDate: '٢٢ أبريل ٢٠٢٧ م',
+      eventTimeLabel: 'الساعة ٨:٠٠ مساءً',
+      eventDateTimeISO: '2027-04-22T20:00:00+03:00',
+      schedule: [
+        {
+          time: '08:00 مساءً',
+          title: 'الاستقبال والترحيب',
+          description: 'استقبال الضيوف الكرام بالقهوة العربية والضيافة الفاخرة'
+        },
+        {
+          time: '09:30 مساءً',
+          title: 'الزفة ومراسم الدخول',
+          description: 'دخول العروسين وسط أجواء الفرح والتهاني'
+        },
+        {
+          time: '10:30 مساءً',
+          title: 'مأدبة العشاء',
+          description: 'تقديم وليمة العشاء احتفاءً بتشريفكم وحضوركم'
+        }
+      ],
+      venueName: 'قصر النخيل للاحتفالات — القاعة الملكية',
+      venueAddress: 'الرياض، حي النرجس، طريق الملك سلمان',
+      googleMapsUrl: 'https://maps.google.com/?q=24.8350,46.6380',
+      coordinatorName: 'أبو فهد — منسق الحفل',
+      coordinatorPhoneDisplay: '+966 50 000 0000',
+      coordinatorPhoneRaw: '966500000000',
+      rsvpWhatsappNumber: '966500000000',
+      storageKey: 'royal_burgundy_wedding_rsvp_v1'
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function hydrateInvitationPage() {
+      try {
+        document.title = `دعوة زفاف — ${INVITATION_CONFIG.coupleNames}`;
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setText('envelope-title-text', INVITATION_CONFIG.envelopeTitle);
+        setText('intro-couple-hint', `حفل زفاف ${INVITATION_CONFIG.coupleNames}`);
+        setText('welcome-hosts', INVITATION_CONFIG.welcomeHosts);
+        setText('couple-names-heading', INVITATION_CONFIG.coupleNames);
+        setText('welcome-subnote', INVITATION_CONFIG.welcomeSubnote);
+        setText('event-hijri-date', INVITATION_CONFIG.hijriDate);
+        setText('event-gregorian-date', INVITATION_CONFIG.gregorianDate);
+        setText('event-time-label', INVITATION_CONFIG.eventTimeLabel);
+        setText('venue-title', INVITATION_CONFIG.venueName);
+        setText('venue-subtitle', INVITATION_CONFIG.venueAddress);
+        setText('coordinator-name-label', INVITATION_CONFIG.coordinatorName);
+        setText('coordinator-phone-text', INVITATION_CONFIG.coordinatorPhoneDisplay);
+
+        const mapBtn = document.getElementById('venue-maps-btn');
+        if (mapBtn) mapBtn.href = INVITATION_CONFIG.googleMapsUrl;
+
+        const callBtn = document.getElementById('coordinator-call-btn');
+        if (callBtn) callBtn.href = `tel:+${INVITATION_CONFIG.coordinatorPhoneRaw}`;
+
+        const waBtn = document.getElementById('coordinator-whatsapp-btn');
+        if (waBtn) {
+          const msg = encodeURIComponent(`السلام عليكم، أستفسر بخصوص حفل زفاف ${INVITATION_CONFIG.coupleNames}.`);
+          waBtn.href = `https://wa.me/${INVITATION_CONFIG.coordinatorPhoneRaw}?text=${msg}`;
+        }
+
+        const timelineContainer = document.getElementById('timeline-container');
+        if (timelineContainer && Array.isArray(INVITATION_CONFIG.schedule)) {
+          timelineContainer.innerHTML = INVITATION_CONFIG.schedule
+            .map(
+              (item) => `
+              <div class="relative rounded-2xl bg-cream/90 border border-gold/30 p-4 sm:p-5">
+                <span
+                  aria-hidden="true"
+                  class="absolute -right-[33px] sm:-right-[41px] top-5 w-4 h-4 rounded-full bg-burgundy border-2 border-gold shadow-xs"
+                ></span>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-burgundy text-base sm:text-lg">${escapeHtml(item.title)}</h3>
+                    <p class="text-xs sm:text-sm text-muted mt-1">${escapeHtml(item.description)}</p>
+                  </div>
+                  <span class="self-start sm:self-center shrink-0 rounded-xl bg-burgundy text-goldLight text-xs sm:text-sm font-bold px-3.5 py-1.5 tabular-nums">
+                    ${escapeHtml(item.time)}
+                  </span>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+      } catch (err) {
+        console.error('خطأ أثناء تهيئة بيانات الدعوة:', err);
+      }
+    }
+
+    function initEnvelopeAndDovesSequence() {
+      const introStage = document.getElementById('intro-stage');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const canvas = document.getElementById('white-doves-canvas');
+      const replayBtn = document.getElementById('replay-intro-btn');
+
+      if (!introStage || !envelopeTrigger || !canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      let isPlaying = false;
+      let animFrameId = null;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawGoldenSparkle(context, sparkle) {
+        context.save();
+        context.translate(sparkle.x, sparkle.y);
+        context.globalAlpha = Math.max(0, Math.min(1, sparkle.alpha));
+        const grad = context.createRadialGradient(0, 0, 0, 0, 0, sparkle.radius);
+        grad.addColorStop(0, 'rgba(255, 250, 232, 0.95)');
+        grad.addColorStop(0.45, 'rgba(237, 210, 148, 0.65)');
+        grad.addColorStop(1, 'rgba(201, 158, 72, 0)');
+        context.fillStyle = grad;
+        context.beginPath();
+        context.arc(0, 0, sparkle.radius, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+
+      function drawWhiteDove(context, dove) {
+        context.save();
+        context.translate(dove.x, dove.y);
+        context.rotate(dove.rotation);
+        context.scale(dove.scale * dove.direction, dove.scale);
+        context.globalAlpha = Math.max(0, Math.min(1, dove.alpha));
+
+        const wingFlap = Math.sin(dove.wingPhase) * 21;
+
+        context.shadowColor = 'rgba(248, 232, 190, 0.85)';
+        context.shadowBlur = 18;
+
+        context.beginPath();
+        context.moveTo(-4, -1);
+        context.quadraticCurveTo(-20, -30 - wingFlap * 0.75, -42, -12 - wingFlap);
+        context.quadraticCurveTo(-24, 3, -2, 6);
+        context.closePath();
+        context.fillStyle = 'rgba(246, 239, 226, 0.9)';
+        context.fill();
+
+        context.beginPath();
+        context.moveTo(-14, 1);
+        context.lineTo(-32, -3);
+        context.lineTo(-29, 4);
+        context.lineTo(-33, 9);
+        context.lineTo(-14, 7);
+        context.closePath();
+        context.fillStyle = '#FBF7F0';
+        context.fill();
+
+        context.beginPath();
+        context.moveTo(25, -3);
+        context.quadraticCurveTo(15, -12, 3, -9);
+        context.quadraticCurveTo(-6, -8, -16, 1);
+        context.quadraticCurveTo(-6, 11, 10, 8);
+        context.quadraticCurveTo(20, 4, 25, -3);
+        context.closePath();
+        context.fillStyle = '#FFFFFF';
+        context.fill();
+
+        context.beginPath();
+        context.moveTo(3, -3);
+        context.quadraticCurveTo(-12, -36 + wingFlap * 0.85, -36, -20 + wingFlap);
+        context.quadraticCurveTo(-24, -4, -14, 2);
+        context.quadraticCurveTo(-4, 5, 5, 3);
+        context.closePath();
+        context.fillStyle = '#FFFDF9';
+        context.fill();
+
+        context.restore();
+      }
+
+      function triggerDovesRelease() {
+        if (isPlaying) return;
+        isPlaying = true;
+
+        resizeCanvas();
+        const rect = envelopeTrigger.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height * 0.48;
+
+        envelopeTrigger.classList.add('is-opened');
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const doveCount = w < 640 ? 36 : 54;
+        const doves = [];
+        const sparkles = [];
+
+        for (let i = 0; i < doveCount; i++) {
+          const wave = i < doveCount * 0.55 ? 0 : 1;
+          const spreadAngle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.55;
+          const baseSpeed = (w < 640 ? 115 : 155) + Math.random() * 165;
+
+          const vx = Math.cos(spreadAngle) * baseSpeed + (Math.random() - 0.5) * 75;
+          const vy = Math.sin(spreadAngle) * baseSpeed - 35;
+
+          doves.push({
+            x: originX + (Math.random() - 0.5) * 56,
+            y: originY + (Math.random() - 0.5) * 26,
+            vx,
+            vy,
+            swayFreq: 1.6 + Math.random() * 1.4,
+            swayAmp: 16 + Math.random() * 24,
+            swayOffset: Math.random() * Math.PI * 2,
+            scale: 0.52 + Math.random() * 0.65,
+            targetScale: 1.05 + Math.random() * 1.25,
+            wingPhase: Math.random() * Math.PI * 2,
+            wingSpeed: 6.2 + Math.random() * 3.2,
+            rotation: (Math.random() - 0.5) * 0.35,
+            direction: vx >= 0 ? 1 : -1,
+            alpha: 0,
+            delay: wave * 0.35 + Math.random() * 0.32
+          });
+        }
+
+        const sparkleCount = w < 640 ? 28 : 44;
+        for (let i = 0; i < sparkleCount; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7;
+          const speed = 70 + Math.random() * 160;
+          sparkles.push({
+            x: originX + (Math.random() - 0.5) * 60,
+            y: originY + (Math.random() - 0.5) * 30,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 20,
+            radius: 3 + Math.random() * 6,
+            alpha: 0,
+            twinkleSpeed: 3 + Math.random() * 4,
+            twinklePhase: Math.random() * Math.PI * 2,
+            delay: Math.random() * 0.45
+          });
+        }
+
+        canvas.style.display = 'block';
+        const totalDuration = 3550;
+        const startTime = performance.now();
+        let lastTime = startTime;
+        let introHiddenTriggered = false;
+
+        function animate(now) {
+          const elapsed = now - startTime;
+          const elapsedSec = elapsed / 1000;
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+          const progress = Math.min(elapsed / totalDuration, 1);
+
+          ctx.clearRect(0, 0, w, h);
+
+          if (progress > 0.28 && progress < 0.86) {
+            const veilWave = Math.sin(((progress - 0.28) / 0.58) * Math.PI);
+            const grad = ctx.createRadialGradient(
+              w * 0.5,
+              h * 0.46,
+              15,
+              w * 0.5,
+              h * 0.5,
+              Math.max(w, h) * 0.9
+            );
+            grad.addColorStop(0, `rgba(255, 251, 240, ${0.92 * veilWave})`);
+            grad.addColorStop(0.55, `rgba(250, 244, 232, ${0.84 * veilWave})`);
+            grad.addColorStop(1, `rgba(237, 210, 148, ${0.42 * veilWave})`);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+          }
+
+          if (progress >= 0.54 && !introHiddenTriggered) {
+            introHiddenTriggered = true;
+            introStage.classList.add('is-fading-out');
+          }
+
+          for (let i = 0; i < sparkles.length; i++) {
+            const s = sparkles[i];
+            if (elapsedSec < s.delay) continue;
+
+            const activeTime = elapsedSec - s.delay;
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            s.twinklePhase += s.twinkleSpeed * dt;
+
+            const fadeIn = Math.min(1, activeTime / 0.4);
+            const fadeOut = progress > 0.68 ? Math.max(0, 1 - (progress - 0.68) / 0.32) : 1;
+            s.alpha = (0.45 + 0.55 * Math.sin(s.twinklePhase)) * fadeIn * fadeOut;
+
+            drawGoldenSparkle(ctx, s);
+          }
+
+          for (let i = 0; i < doves.length; i++) {
+            const d = doves[i];
+            if (elapsedSec < d.delay) continue;
+
+            const activeTime = elapsedSec - d.delay;
+            const swayX = Math.cos(activeTime * d.swayFreq + d.swayOffset) * d.swayAmp * dt;
+            const swayY = Math.sin(activeTime * d.swayFreq + d.swayOffset) * (d.swayAmp * 0.45) * dt;
+
+            d.x += d.vx * dt + swayX;
+            d.y += d.vy * dt + swayY;
+            d.vy -= 26 * dt;
+            d.wingPhase += d.wingSpeed * dt;
+            d.scale += (d.targetScale - d.scale) * 1.15 * dt;
+
+            const fadeIn = Math.min(1, activeTime / 0.35);
+            const fadeOut = progress > 0.72 ? Math.max(0, 1 - (progress - 0.72) / 0.28) : 1;
+            d.alpha = fadeIn * fadeOut;
+
+            drawWhiteDove(ctx, d);
+          }
+
+          if (progress < 1) {
+            animFrameId = requestAnimationFrame(animate);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            canvas.style.display = 'none';
+            introStage.classList.add('is-hidden');
+            introStage.classList.remove('is-fading-out');
+            isPlaying = false;
+          }
+        }
+
+        animFrameId = requestAnimationFrame(animate);
+      }
+
+      envelopeTrigger.addEventListener('click', triggerDovesRelease);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerDovesRelease();
+        }
+      });
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+          isPlaying = false;
+          canvas.style.display = 'none';
+          envelopeTrigger.classList.remove('is-opened');
+          introStage.classList.remove('is-hidden', 'is-fading-out');
+        });
+      }
+    }
+
+    function initLiveCountdown() {
+      const targetTimestamp = new Date(INVITATION_CONFIG.eventDateTimeISO).getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+      const finishedNote = document.getElementById('countdown-finished-note');
+
+      function tick() {
+        const diff = targetTimestamp - Date.now();
+        if (Number.isNaN(targetTimestamp) || diff <= 0) {
+          if (daysEl) daysEl.textContent = '00';
+          if (hoursEl) hoursEl.textContent = '00';
+          if (minutesEl) minutesEl.textContent = '00';
+          if (secondsEl) secondsEl.textContent = '00';
+          if (finishedNote) finishedNote.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function loadRsvpRecords() {
+      try {
+        const raw = localStorage.getItem(INVITATION_CONFIG.storageKey);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRsvpRecords(records) {
+      try {
+        localStorage.setItem(INVITATION_CONFIG.storageKey, JSON.stringify(records));
+      } catch (err) {
+        console.error('تعذر الحفظ في LocalStorage:', err);
+      }
+    }
+
+    function renderRsvpPreviewPanel() {
+      const listEl = document.getElementById('rsvp-records-list');
+      const countBadge = document.getElementById('top-rsvp-count');
+      const records = loadRsvpRecords();
+
+      if (countBadge) countBadge.textContent = String(records.length);
+      if (!listEl) return;
+
+      if (records.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-cream/80 border border-gold/25 p-5 text-center text-xs sm:text-sm text-muted">
+            لا توجد ردود مسجلة بعد. جرّب تعبئة نموذج تأكيد الحضور بالأعلى لمشاهدة الرد هنا.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = records
+        .map((rec) => {
+          const attending = rec.status === 'سأحضر';
+          const pillStyle = attending
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+            : 'bg-amber-100 text-amber-800 border-amber-300';
+
+          return `
+            <div class="rounded-2xl bg-white border border-gold/30 p-4 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-burgundy text-sm sm:text-base">${escapeHtml(rec.name)}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${pillStyle}">
+                  ${escapeHtml(rec.status)}${attending ? ` • العدد: ${escapeHtml(rec.companions)}` : ''}
+                </span>
+              </div>
+              ${
+                rec.message
+                  ? `<p class="text-xs sm:text-sm text-ink/90 bg-ivory rounded-xl p-2.5 border border-gold/20">“${escapeHtml(rec.message)}”</p>`
+                  : ''
+              }
+              <div class="text-[11px] text-muted">${escapeHtml(rec.timestamp)}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function initRsvpAndUtilities() {
+      const copyVenueBtn = document.getElementById('copy-venue-btn');
+      const copyVenueStatus = document.getElementById('copy-venue-status');
+      if (copyVenueBtn) {
+        copyVenueBtn.addEventListener('click', () => {
+          const text = `${INVITATION_CONFIG.venueName} — ${INVITATION_CONFIG.venueAddress}`;
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+
+          if (copyVenueStatus) {
+            copyVenueStatus.textContent = ok ? 'تم نسخ عنوان القاعة بنجاح.' : 'تعذر النسخ التلقائي.';
+            setTimeout(() => {
+              copyVenueStatus.textContent = '';
+            }, 3000);
+          }
+        });
+      }
+
+      const form = document.getElementById('rsvp-form');
+      const companionsField = document.getElementById('companions-field');
+      const statusRadios = form ? form.querySelectorAll('input[name="rsvpStatus"]') : [];
+
+      statusRadios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (!companionsField) return;
+          if (radio.value === 'أعتذر' && radio.checked) {
+            companionsField.classList.add('opacity-50');
+          } else {
+            companionsField.classList.remove('opacity-50');
+          }
+        });
+      });
+
+      function readFormValues() {
+        const nameInput = document.getElementById('rsvp-name');
+        const companionsSelect = document.getElementById('rsvp-companions');
+        const messageInput = document.getElementById('rsvp-message');
+        const checkedRadio = form ? form.querySelector('input[name="rsvpStatus"]:checked') : null;
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const status = checkedRadio ? checkedRadio.value : 'سأحضر';
+        const companions = status === 'سأحضر' && companionsSelect ? companionsSelect.value : '0';
+        const message = messageInput ? messageInput.value.trim() : '';
+
+        return { nameInput, name, status, companions, message };
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameError = document.getElementById('rsvp-name-error');
+          const feedbackBox = document.getElementById('rsvp-feedback-box');
+          const { nameInput, name, status, companions, message } = readFormValues();
+
+          if (!name) {
+            if (nameError) nameError.classList.remove('hidden');
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          if (nameError) nameError.classList.add('hidden');
+
+          const entry = {
+            id: Date.now(),
+            name,
+            status,
+            companions,
+            message,
+            timestamp: new Date().toLocaleString('ar-SA')
+          };
+
+          const existing = loadRsvpRecords();
+          existing.unshift(entry);
+          saveRsvpRecords(existing);
+          renderRsvpPreviewPanel();
+
+          if (feedbackBox) {
+            feedbackBox.className =
+              'rounded-2xl p-4 text-sm leading-relaxed border bg-emerald-50 border-emerald-300 text-emerald-900';
+            feedbackBox.innerHTML = `
+              <div class="font-bold">شكرًا لك يا ${escapeHtml(name)}، تم حفظ ردك بنجاح 🤍</div>
+              <div class="text-xs mt-1">الحالة: <strong>${escapeHtml(status)}</strong>${
+                status === 'سأحضر' ? ` • عدد الحضور: <strong>${escapeHtml(companions)}</strong>` : ''
+              }</div>
+            `;
+            feedbackBox.classList.remove('hidden');
+          }
+
+          form.reset();
+          if (companionsField) companionsField.classList.remove('opacity-50');
+        });
+      }
+
+      const sendWaBtn = document.getElementById('send-rsvp-whatsapp-btn');
+      if (sendWaBtn) {
+        sendWaBtn.addEventListener('click', () => {
+          const nameError = document.getElementById('rsvp-name-error');
+          const { nameInput, name, status, companions, message } = readFormValues();
+
+          if (!name) {
+            if (nameError) nameError.classList.remove('hidden');
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          if (nameError) nameError.classList.add('hidden');
+
+          const lines = [
+            `السلام عليكم، بخصوص حفل زفاف (${INVITATION_CONFIG.coupleNames}):`,
+            `الاسم: ${name}`,
+            `الحالة: ${status}`,
+            ...(status === 'سأحضر' ? [`عدد الحضور: ${companions}`] : []),
+            ...(message ? [`الرسالة: ${message}`] : [])
+          ];
+
+          const waUrl = `https://wa.me/${INVITATION_CONFIG.rsvpWhatsappNumber}?text=${encodeURIComponent(
+            lines.join('\n')
+          )}`;
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      const exportBtn = document.getElementById('export-rsvp-btn');
+      const exportFeedback = document.getElementById('export-feedback');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          const jsonText = JSON.stringify(loadRsvpRecords(), null, 2);
+          const ta = document.createElement('textarea');
+          ta.value = jsonText;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+
+          if (exportFeedback) {
+            exportFeedback.textContent = ok
+              ? 'تم نسخ بيانات الردود بصيغة JSON إلى الحافظة.'
+              : 'تعذر النسخ التلقائي للبيانات.';
+            setTimeout(() => {
+              exportFeedback.textContent = '';
+            }, 3500);
+          }
+        });
+      }
+
+      const clearBtn = document.getElementById('clear-rsvp-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          saveRsvpRecords([]);
+          renderRsvpPreviewPanel();
+          if (exportFeedback) {
+            exportFeedback.textContent = 'تم مسح سجل الردود التجريبية.';
+            setTimeout(() => {
+              exportFeedback.textContent = '';
+            }, 2500);
+          }
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateInvitationPage();
+      initEnvelopeAndDovesSequence();
+      initLiveCountdown();
+      renderRsvpPreviewPanel();
+      initRsvpAndUtilities();
+    });
+  </script>
+</body>
+</html>
